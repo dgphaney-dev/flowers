@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buquê 3D em ASCII — Amor Digital</title>
+  <link rel="stylesheet" href="css/buque_3d.css" />
+</head>
+<body>
+  <div class="top-caption">Para Você Raquel <span class="heart">♥</span></div>
+  <canvas id="bouquetCanvas" aria-label="Buquê de flores 3D giratório em ASCII"></canvas>
+  <div class="bottom-message" id="msgBox"></div>
+  <div class="hud">
+    <button id="pauseBtn" type="button" title="Espaço: pausar ou retomar giro">[Espaço] pausar</button>
+    <button id="slowerBtn" type="button" title="- : diminuir velocidade">[-]</button>
+    <button id="fasterBtn" type="button" title="+ : aumentar velocidade">[+]</button>
+    <button id="invertBtn" type="button" title="I : inverter giro">[I] inverter</button>
+    <button id="msgBtn" type="button" title="M : próxima mensagem">[M] mensagem</button>
+    <button id="zoomOutBtn" type="button" title="Afastar câmera">zoom -</button>
+    <button id="zoomInBtn" type="button" title="Aproximar câmera">zoom +</button>
+    <span class="hint">arraste para girar · scroll para zoom</span>
+  </div>
+
+  <script src="js/buque_3d.js"></script>
+</body>
+</html>
