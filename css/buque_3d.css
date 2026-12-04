@@ -117,40 +117,11 @@
       }
 
       .bottom-message {
-        bottom: clamp(112px, 16vh, 138px);
+        bottom: 24px;
         font-size: 12px;
       }
 
       .hud {
-        bottom: 12px;
-        width: 94vw;
-        gap: 7px;
-        font-size: 12px;
-      }
-
-      .hud button {
-        min-height: 34px;
-        padding: 6px 9px;
-      }
-
-      .hud .hint {
-        flex-basis: 100%;
-        text-align: center;
-        font-size: 10px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .bottom-message {
-        bottom: 142px;
-      }
-
-      .hud {
-        gap: 5px;
-        font-size: 11px;
-      }
-
-      .hud button {
-        padding: 5px 7px;
+        display: none;
       }
     }
