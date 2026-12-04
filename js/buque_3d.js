@@ -782,11 +782,11 @@
 
         const usablePix = Math.min(cols * renderer.cellW, rows * renderer.cellH * 0.92);
         const mobileLayout = width <= 600;
-        const worldScale = (usablePix * (mobileLayout ? 0.47 : 0.41) * state.zoom);
+        const worldScale = (usablePix * (mobileLayout ? 0.56 : 0.41) * state.zoom);
         const colScale = worldScale / renderer.cellW;
         const rowScale = worldScale / renderer.cellH;
         const centerCol = cols * 0.5;
-        const centerRow = rows * (mobileLayout ? 0.49 : 0.52);
+        const centerRow = rows * (mobileLayout ? 0.50 : 0.52);
         const camDist = 2.85;
 
         const n = BOUQUET.len;
