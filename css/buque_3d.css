@@ -350,8 +350,43 @@ canvas:active {
   color: #ff9ec2;
 }
 
+.letter-nav {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.letter-nav-btn {
+  border: 1px solid rgba(255, 160, 200, 0.3);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffdbe9;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.letter-nav-btn:hover {
+  background: rgba(255, 100, 155, 0.22);
+  border-color: rgba(255, 165, 204, 0.65);
+  transform: translateY(-1px);
+}
+
+.letter-counter {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 204, 224, 0.72);
+  min-width: 44px;
+}
+
 .letter-actions {
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
 .btn-letter-primary {

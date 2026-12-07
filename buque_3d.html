@@ -51,14 +51,19 @@
     <div class="letter-card">
       <button id="closeLetterBtn" class="letter-close" type="button" aria-label="Fechar cartinha">✕</button>
       <div class="letter-seal" aria-hidden="true">♥</div>
-      <p class="letter-kicker">Uma pequena lembrança</p>
+      <p class="letter-kicker" id="letterKicker">Uma pequena lembrança</p>
       <h2 id="letterTitle">Para Você, Raquel</h2>
-      <p class="letter-body">
+      <p class="letter-body" id="letterBody">
         Mesmo através de linhas de código, quis transformar esse cantinho em um buquê que nunca murcha.
         Cada flor girando aqui carrega um desejo sincero de que seus dias sejam sempre leves, iluminados
         e cheios de motivos para sorrir.
       </p>
-      <p class="letter-sign">Com todo carinho ♥</p>
+      <p class="letter-sign" id="letterSign">Com todo carinho ♥</p>
+      <div class="letter-nav" aria-label="Navegar entre as cartinhas">
+        <button id="prevLetterBtn" class="letter-nav-btn" type="button" aria-label="Cartinha anterior">‹ Anterior</button>
+        <span class="letter-counter" id="letterCounter">1 / 8</span>
+        <button id="nextLetterBtn" class="letter-nav-btn" type="button" aria-label="Próxima cartinha">Outra ›</button>
+      </div>
       <div class="letter-actions">
         <button id="letterHeartsBtn" type="button" class="btn-letter-primary">
           Soltar mais corações ♥

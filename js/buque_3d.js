@@ -12,6 +12,57 @@
     "Feito linha por linha, pensando em cada detalhe seu",
   ];
 
+  const CARTINHAS = [
+    {
+      kicker: "Uma pequena lembran\u00e7a",
+      title: "Para Voc\u00ea, Raquel",
+      body: "Mesmo atrav\u00e9s de linhas de c\u00f3digo, quis transformar esse cantinho em um buqu\u00ea que nunca murcha. Cada flor girando aqui carrega um desejo sincero de que seus dias sejam sempre leves, iluminados e cheios de motivos para sorrir.",
+      sign: "Com todo carinho \u2665",
+    },
+    {
+      kicker: "Bilhete de hoje",
+      title: "Um Respiro Bonito no Seu Dia",
+      body: "Se a rotina andar corrida, lembra de fazer uma pausa s\u00f3 sua. Voc\u00ea merece momentos tranquilos, abra\u00e7os demorados e a certeza de que existem pessoas que torcem muito pela sua felicidade, todos os dias.",
+      sign: "Pensando em voc\u00ea \u2665",
+    },
+    {
+      kicker: "Sobre voc\u00ea",
+      title: "Cada Detalhe Importa",
+      body: "Tem gente que chega e muda a cor do ambiente sem nem perceber. Voc\u00ea tem exatamente esse brilho raro no sorriso e no jeito de ser \u2014 e este jardim inteiro foi montado s\u00f3 para celebrar isso.",
+      sign: "Com admira\u00e7\u00e3o e afeto \u2665",
+    },
+    {
+      kicker: "Do tamanho do meu carinho",
+      title: "Um Jardim Feito em Pontinhos",
+      body: "Flores de verdade s\u00e3o lindas, mas um dia secam. Essas aqui foram desenhadas p\u00e9tala por p\u00e9tala para continuarem abertas sempre que voc\u00ea quiser abrir esta p\u00e1gina e lembrar que \u00e9 muito querida.",
+      sign: "Sempre por perto \u2665",
+    },
+    {
+      kicker: "Segredo guardado",
+      title: "O Melhor Motivo",
+      body: "Se este pequeno buqu\u00ea conseguir arrancar nem que seja um sorriso discreto seu hoje, j\u00e1 valeu cada linha escrita aqui. Seu sorriso tem o poder de deixar qualquer dia cinza muito mais bonito.",
+      sign: "S\u00f3 para te ver sorrir \u2665",
+    },
+    {
+      kicker: "Para guardar no cora\u00e7\u00e3o",
+      title: "Coisas Boas no Caminho",
+      body: "Desejo que o seu caminho esteja sempre cercado de not\u00edcias boas, risadas sinceras, tardes calmas e sonhos se realizando um por um, do jeitinho mais bonito que voc\u00ea merece, Raquel.",
+      sign: "Com muito carinho \u2665",
+    },
+    {
+      kicker: "Sob esse c\u00e9u estrelado",
+      title: "Luz que N\u00e3o se Apaga",
+      body: "Cada estrelinha piscando ao fundo e cada cora\u00e7\u00e3o subindo na tela s\u00e3o um jeito simples de dizer o quanto voc\u00ea \u00e9 especial. Nunca duvide do seu valor e da sua luz.",
+      sign: "Feito especialmente para voc\u00ea \u2665",
+    },
+    {
+      kicker: "Cartinha especial",
+      title: "Sempre que Bater Saudade",
+      body: "Sempre que abrir esta cartinha, vai encontrar uma mensagem diferente esperando por voc\u00ea \u2014 igual ao meu carinho, que se renova em cada pequeno gesto e nunca perde o encanto.",
+      sign: "Com todo amor \u2665",
+    },
+  ];
+
   // Rampa orgânica e luminosa para pétalas; folhas e embrulho usam caracteres sutis
   const ASCII_RAMP = " .,:;+*oO@";
   const RAMP_CODES = Array.from(ASCII_RAMP, (c) => c.charCodeAt(0));
@@ -832,6 +883,13 @@
   const letterBtn = document.getElementById("letterBtn");
   const musicBtn = document.getElementById("musicBtn");
   const letterModal = document.getElementById("letterModal");
+  const letterKicker = document.getElementById("letterKicker");
+  const letterTitle = document.getElementById("letterTitle");
+  const letterBody = document.getElementById("letterBody");
+  const letterSign = document.getElementById("letterSign");
+  const letterCounter = document.getElementById("letterCounter");
+  const prevLetterBtn = document.getElementById("prevLetterBtn");
+  const nextLetterBtn = document.getElementById("nextLetterBtn");
   const closeLetterBtn = document.getElementById("closeLetterBtn");
   const letterHeartsBtn = document.getElementById("letterHeartsBtn");
 
@@ -906,7 +964,51 @@
     state.zoom = clamp(state.zoom * factor, 0.58, 1.85);
   }
 
+  function buildShuffledLetterOrder(avoidFirst) {
+    const order = CARTINHAS.map((_, idx) => idx);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    if (order.length > 1 && order[0] === avoidFirst) {
+      const swapIdx = 1 + Math.floor(Math.random() * (order.length - 1));
+      const tmp = order[0];
+      order[0] = order[swapIdx];
+      order[swapIdx] = tmp;
+    }
+    return order;
+  }
+
+  let letterOrder = buildShuffledLetterOrder(-1);
+  let letterStep = -1;
+
+  function renderLetter(idx) {
+    const carta = CARTINHAS[idx];
+    if (!carta) return;
+    letterKicker.textContent = carta.kicker;
+    letterTitle.textContent = carta.title;
+    letterBody.textContent = carta.body;
+    letterSign.textContent = carta.sign;
+    letterCounter.textContent = `${letterStep + 1} / ${CARTINHAS.length}`;
+  }
+
+  function stepLetter(delta) {
+    if (letterStep < 0) letterStep = 0;
+    letterStep = ((letterStep + delta) % letterOrder.length + letterOrder.length) % letterOrder.length;
+    renderLetter(letterOrder[letterStep]);
+  }
+
   function openLetterModal() {
+    const prevIdx = letterStep >= 0 ? letterOrder[letterStep] : -1;
+    if (letterStep + 1 >= letterOrder.length) {
+      letterOrder = buildShuffledLetterOrder(prevIdx);
+      letterStep = 0;
+    } else {
+      letterStep += 1;
+    }
+    renderLetter(letterOrder[letterStep]);
     letterModal.hidden = false;
   }
 
@@ -931,6 +1033,8 @@
   burstBtn.addEventListener("click", () => triggerHeartBurst(36));
   letterBtn.addEventListener("click", openLetterModal);
   musicBtn.addEventListener("click", () => toggleMusic(musicBtn));
+  prevLetterBtn.addEventListener("click", () => stepLetter(-1));
+  nextLetterBtn.addEventListener("click", () => stepLetter(1));
   closeLetterBtn.addEventListener("click", closeLetterModal);
   letterHeartsBtn.addEventListener("click", () => {
     closeLetterModal();
@@ -1018,11 +1122,19 @@
       state.lastMsgAutoTime = performance.now();
       showMessage(state.msgIndex + 1);
     } else if (e.key === "ArrowRight") {
-      state.lastMsgAutoTime = performance.now();
-      showMessage(state.msgIndex + 1);
+      if (!letterModal.hidden) {
+        stepLetter(1);
+      } else {
+        state.lastMsgAutoTime = performance.now();
+        showMessage(state.msgIndex + 1);
+      }
     } else if (e.key === "ArrowLeft") {
-      state.lastMsgAutoTime = performance.now();
-      showMessage(state.msgIndex - 1);
+      if (!letterModal.hidden) {
+        stepLetter(-1);
+      } else {
+        state.lastMsgAutoTime = performance.now();
+        showMessage(state.msgIndex - 1);
+      }
     }
   });
 
