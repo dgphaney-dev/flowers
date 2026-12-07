@@ -92,39 +92,11 @@
       centerHi: [255, 162, 48],
     },
     crimsonRose: {
-      petalInner: [148, 8, 24],
-      petalOuter: [238, 22, 48],
-      petalEdge: [255, 146, 162],
-      center: [104, 4, 18],
-      centerHi: [255, 118, 134],
-    },
-    whiteRose: {
-      petalInner: [196, 210, 236],
-      petalOuter: [242, 248, 255],
-      petalEdge: [255, 255, 255],
-      center: [238, 206, 158],
-      centerHi: [255, 250, 228],
-    },
-    orchidWhitePink: {
-      petalInner: [222, 212, 240],
-      petalOuter: [250, 246, 255],
-      petalEdge: [255, 255, 255],
-      center: [216, 20, 122],
-      centerHi: [255, 214, 72],
-    },
-    orchidLilac: {
-      petalInner: [148, 52, 220],
-      petalOuter: [218, 134, 255],
-      petalEdge: [252, 224, 255],
-      center: [242, 34, 138],
-      centerHi: [255, 224, 92],
-    },
-    orchidPhalPink: {
-      petalInner: [216, 60, 140],
-      petalOuter: [255, 148, 204],
-      petalEdge: [255, 232, 246],
-      center: [188, 10, 76],
-      centerHi: [255, 218, 86],
+      petalInner: [192, 16, 58],
+      petalOuter: [255, 56, 112],
+      petalEdge: [255, 212, 232],
+      center: [128, 12, 42],
+      centerHi: [255, 168, 206],
     },
     magentaDaisy: {
       petalInner: [218, 36, 134],
@@ -242,7 +214,7 @@
   }
 
   function buildBouquetModel() {
-    const cloud = new PointCloud(140000);
+    const cloud = new PointCloud(96000);
     const tmpC = [0, 0, 0];
 
     // --- A. Hastes Verdes na Base (y = -0.66 .. -0.48) ---
@@ -379,17 +351,17 @@
       }
     }
 
-    // Almofada verde escura bem recolhida ao centro interno para zero vazamentos
-    for (let ir = 0; ir <= 10; ir++) {
-      const rf = ir / 10;
-      const pts = ir === 0 ? 1 : ir * 7;
-      const rad = rf * 0.20;
+    // Almofada verde suave fechando o interior do cone atrás das flores
+    for (let ir = 0; ir <= 12; ir++) {
+      const rf = ir / 12;
+      const pts = ir === 0 ? 1 : ir * 8;
+      const rad = rf * 0.24;
       for (let ip = 0; ip < pts; ip++) {
         const a = (ip / pts) * Math.PI * 2;
         const px = Math.cos(a) * rad;
         const pz = Math.sin(a) * rad;
-        const py = -0.09 + Math.sqrt(Math.max(0, 1 - rf * rf)) * 0.12;
-        cloud.add(px, py, pz, 0, 1, 0, 12, 48, 22, CHAR_CODE_COLON, -0.34);
+        const py = -0.07 + Math.sqrt(Math.max(0, 1 - rf * rf)) * 0.18;
+        cloud.add(px, py, pz, 0, 1, 0, 20, 74, 34, CHAR_CODE_COLON, -0.20);
       }
     }
 
@@ -580,119 +552,26 @@
       }
     }
 
-    function addOrchidFlower(cx, cy, cz, ax, ay, az, radius, pal) {
-      const [bx, by, bz, ux, uy, uz] = buildFlowerBasis(ax, ay, az);
-
-      // 3 sépalas (1 dorsal + 2 laterais inferiores) + 2 pétalas laterais largas tipo borboleta
-      const orchidParts = [
-        { ang: Math.PI * 0.50, reach: 0.96, wid: 0.20, lift: 0.02, isPetal: false },
-        { ang: -Math.PI * 0.18, reach: 0.92, wid: 0.19, lift: 0.01, isPetal: false },
-        { ang: -Math.PI * 0.82, reach: 0.92, wid: 0.19, lift: 0.01, isPetal: false },
-        { ang: Math.PI * 0.14, reach: 0.92, wid: 0.31, lift: 0.08, isPetal: true },
-        { ang: Math.PI * 0.86, reach: 0.92, wid: 0.31, lift: 0.08, isPetal: true },
-      ];
-
-      for (const part of orchidParts) {
-        const dirX = bx * Math.cos(part.ang) + ux * Math.sin(part.ang);
-        const dirY = by * Math.cos(part.ang) + uy * Math.sin(part.ang);
-        const dirZ = bz * Math.cos(part.ang) + uz * Math.sin(part.ang);
-        const latX = -bx * Math.sin(part.ang) + ux * Math.cos(part.ang);
-        const latY = -by * Math.sin(part.ang) + uy * Math.cos(part.ang);
-        const latZ = -bz * Math.sin(part.ang) + uz * Math.cos(part.ang);
-
-        const uSteps = radius > 0.13 ? 13 : 10;
-        const vHalf = radius > 0.13 ? 4 : 3;
-        for (let iu = 0; iu <= uSteps; iu++) {
-          const u = iu / uSteps;
-          const rDist = radius * (0.14 + u * part.reach * 0.82);
-          const wave = (Math.sin(u * Math.PI * 0.88) * 0.14 + part.lift) * radius;
-          const shape = Math.pow(Math.sin(Math.min(1, u * 1.02) * Math.PI), part.isPetal ? 0.58 : 0.78);
-          const pW = radius * part.wid * shape * (part.isPetal ? (0.48 + 0.56 * u) : 1.0);
-
-          for (let iv = -vHalf; iv <= vHalf; iv++) {
-            const v = iv / vHalf;
-            const cupEdge = (v * v) * 0.04 * radius;
-            const px = cx + dirX * rDist + ax * (wave + cupEdge) + latX * v * pW;
-            const py = cy + dirY * rDist + ay * (wave + cupEdge) + latY * v * pW;
-            const pz = cz + dirZ * rDist + az * (wave + cupEdge) + latZ * v * pW;
-            const nx = ax * 0.80 + dirX * 0.28 + latX * v * 0.24;
-            const ny = ay * 0.80 + dirY * 0.28 + latY * v * 0.24;
-            const nz = az * 0.80 + dirZ * 0.28 + latZ * v * 0.24;
-
-            if (u < 0.35) mix3(pal.petalInner, pal.petalOuter, u / 0.35, tmpC);
-            else mix3(pal.petalOuter, pal.petalEdge, (u - 0.35) / 0.65, tmpC);
-
-            const edgeRim = (u > 0.78 || Math.abs(v) > 0.78) ? 0.18 : 0.0;
-            const bias = 0.06 + u * 0.16 + edgeRim;
-            cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, bias, activeFlowerGroup);
-          }
-        }
-      }
-
-      // Labelo exótico (lábio inferior saliente da orquídea) + pontinho dourado no miolo
-      const lipDirX = -ux;
-      const lipDirY = -uy;
-      const lipDirZ = -uz;
-      for (let iu = 0; iu <= 6; iu++) {
-        const u = iu / 6;
-        const rDist = u * radius * 0.36;
-        const lipLift = (0.14 + Math.sin(u * Math.PI) * 0.12) * radius;
-        const lipW = radius * 0.17 * (0.65 + Math.sin(u * Math.PI) * 0.65);
-        for (let iv = -2; iv <= 2; iv++) {
-          const v = iv / 2;
-          const px = cx + lipDirX * rDist + ax * lipLift + bx * v * lipW;
-          const py = cy + lipDirY * rDist + ay * lipLift + by * v * lipW;
-          const pz = cz + lipDirZ * rDist + az * lipLift + bz * v * lipW;
-          mix3(pal.center, pal.centerHi, u * 0.45, tmpC);
-          const cc = (iu <= 2 && Math.abs(iv) <= 1) ? CHAR_CODE_BULLET : CHAR_CODE_STAR;
-          const rgbMix = (iu <= 1 && iv === 0) ? pal.centerHi : tmpC;
-          cloud.add(px, py, pz, ax, ay, az, rgbMix[0], rgbMix[1], rgbMix[2], cc, 0.26, activeFlowerGroup);
-        }
-      }
-    }
-
-    // Domo denso com Rosas Vermelhas, Rosas Brancas e Orquídeas preenchendo cada vão
+    // Domo denso, fofo e cheio derramando bem acima do cone sem colisões
     const flowerLayout = [
-      // Anel 1: 7 flores principais na saia inferior derramando além da borda do cone
-      { kind: "rose",   pal: "crimsonRose",     theta: (Math.PI * 2 * 0) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.160, tiltY: 0.25 },
-      { kind: "daisy",  pal: "sunflowerGold",   theta: (Math.PI * 2 * 1) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.158, petals: 8, tiltY: 0.25 },
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 2) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.160, tiltY: 0.25 },
-      { kind: "orchid", pal: "orchidLilac",     theta: (Math.PI * 2 * 3) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.160, tiltY: 0.25 },
-      { kind: "rose",   pal: "crimsonRose",     theta: (Math.PI * 2 * 4) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.160, tiltY: 0.25 },
-      { kind: "orchid", pal: "orchidWhitePink", theta: (Math.PI * 2 * 5) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.160, tiltY: 0.25 },
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 6) / 7 + 0.38, y: 0.015, r: 0.325, size: 0.160, tiltY: 0.25 },
-
-      // Preenchimento inferior (cobre toda a borda entre Anel 1 e o cone de embrulho)
-      { kind: "orchid", pal: "orchidWhitePink", theta: (Math.PI * 2 * 0.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-      { kind: "rose",   pal: "crimsonRose",     theta: (Math.PI * 2 * 1.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-      { kind: "orchid", pal: "orchidPhalPink",  theta: (Math.PI * 2 * 2.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 3.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-      { kind: "rose",   pal: "crimsonRose",     theta: (Math.PI * 2 * 4.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 5.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-      { kind: "orchid", pal: "orchidLilac",     theta: (Math.PI * 2 * 6.5) / 7 + 0.38, y: -0.052, r: 0.295, size: 0.118, tiltY: 0.16 },
-
-      // Preenchimento intermediário (tapa os triângulos vazios entre Anel 1 e Anel 2)
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 0) / 6 + 0.15, y: 0.125, r: 0.268, size: 0.118, tiltY: 0.42 },
-      { kind: "orchid", pal: "orchidPhalPink",  theta: (Math.PI * 2 * 1) / 6 + 0.15, y: 0.125, r: 0.268, size: 0.118, tiltY: 0.42 },
-      { kind: "rose",   pal: "crimsonRose",     theta: (Math.PI * 2 * 2) / 6 + 0.15, y: 0.125, r: 0.268, size: 0.118, tiltY: 0.42 },
-      { kind: "orchid", pal: "orchidWhitePink", theta: (Math.PI * 2 * 3) / 6 + 0.15, y: 0.125, r: 0.268, size: 0.118, tiltY: 0.42 },
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 4) / 6 + 0.15, y: 0.125, r: 0.268, size: 0.118, tiltY: 0.42 },
-      { kind: "orchid", pal: "orchidLilac",     theta: (Math.PI * 2 * 5) / 6 + 0.15, y: 0.125, r: 0.268, size: 0.118, tiltY: 0.42 },
+      // Anel 1: 7 flores na saia inferior derramando bem além da boca do cone (r = 0.325 > cone 0.27)
+      { kind: "blossom", pal: "blushPink",     theta: (Math.PI * 2 * 0) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 5, tiltY: 0.26 },
+      { kind: "daisy",   pal: "sunflowerGold", theta: (Math.PI * 2 * 1) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 8, tiltY: 0.26 },
+      { kind: "daisy",   pal: "whiteDaisy",    theta: (Math.PI * 2 * 2) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 8, tiltY: 0.26 },
+      { kind: "blossom", pal: "violetRose",    theta: (Math.PI * 2 * 3) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 5, tiltY: 0.26 },
+      { kind: "rose",    pal: "crimsonRose",   theta: (Math.PI * 2 * 4) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.158, tiltY: 0.26 },
+      { kind: "daisy",   pal: "coralBloom",    theta: (Math.PI * 2 * 5) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 8, tiltY: 0.26 },
+      { kind: "blossom", pal: "magentaDaisy",  theta: (Math.PI * 2 * 6) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 5, tiltY: 0.26 },
 
       // Anel 2: 5 flores médias preenchendo o ombro em domo redondo suave
-      { kind: "orchid", pal: "orchidWhitePink", theta: (Math.PI * 2 * 0) / 5 + 0.85, y: 0.205, r: 0.205, size: 0.150, tiltY: 0.56 },
-      { kind: "rose",   pal: "crimsonRose",     theta: (Math.PI * 2 * 1) / 5 + 0.85, y: 0.205, r: 0.205, size: 0.150, tiltY: 0.56 },
-      { kind: "rose",   pal: "whiteRose",       theta: (Math.PI * 2 * 2) / 5 + 0.85, y: 0.205, r: 0.205, size: 0.150, tiltY: 0.56 },
-      { kind: "daisy",  pal: "sunflowerGold",   theta: (Math.PI * 2 * 3) / 5 + 0.85, y: 0.205, r: 0.205, size: 0.148, petals: 8, tiltY: 0.56 },
-      { kind: "orchid", pal: "orchidLilac",     theta: (Math.PI * 2 * 4) / 5 + 0.85, y: 0.205, r: 0.205, size: 0.150, tiltY: 0.56 },
+      { kind: "daisy",   pal: "whiteDaisy",    theta: (Math.PI * 2 * 0) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, petals: 8, tiltY: 0.56 },
+      { kind: "rose",    pal: "blushPink",     theta: (Math.PI * 2 * 1) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, tiltY: 0.56 },
+      { kind: "daisy",   pal: "sunflowerGold", theta: (Math.PI * 2 * 2) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, petals: 8, tiltY: 0.56 },
+      { kind: "blossom", pal: "violetRose",    theta: (Math.PI * 2 * 3) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, petals: 5, tiltY: 0.56 },
+      { kind: "rose",    pal: "coralBloom",    theta: (Math.PI * 2 * 4) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, tiltY: 0.56 },
 
-      // Preenchimento superior entre Anel 2 e a rosa do topo
-      { kind: "rose",   pal: "whiteRose",       theta: 0.45, y: 0.285, r: 0.122, size: 0.108, tiltY: 0.78 },
-      { kind: "orchid", pal: "orchidPhalPink",  theta: 2.54, y: 0.285, r: 0.122, size: 0.108, tiltY: 0.78 },
-      { kind: "rose",   pal: "crimsonRose",     theta: 4.63, y: 0.285, r: 0.122, size: 0.108, tiltY: 0.78 },
-
-      // Rosa vermelha protagonista coroando o topo
-      { kind: "rose",   pal: "crimsonRose",     theta: 0.00, y: 0.33, r: 0.00, size: 0.162, tiltY: 1.0, crownForward: true },
+      // Rosa vermelha aninhada no topo completando o domo arredondado
+      { kind: "rose",    pal: "crimsonRose",   theta: 0.00, y: 0.30, r: 0.00, size: 0.164, tiltY: 1.0, crownForward: true },
     ];
 
     for (let flowerIndex = 0; flowerIndex < flowerLayout.length; flowerIndex++) {
@@ -710,8 +589,6 @@
         addDaisyFlower(cx, cy, cz, ax, ay, az, f.size, f.petals || 8, pal);
       } else if (f.kind === "blossom") {
         addBlossomFlower(cx, cy, cz, ax, ay, az, f.size, f.petals || 5, pal);
-      } else if (f.kind === "orchid") {
-        addOrchidFlower(cx, cy, cz, ax, ay, az, f.size, pal);
       } else {
         addRoseFlower(cx, cy, cz, ax, ay, az, f.size, pal);
       }
@@ -1363,7 +1240,7 @@
       const group = growthGroups[i];
       if (group > 0) {
         const center = BOUQUET.flowerCenters[group];
-        const progress = clamp((timeSec - bloomStartTime - (group - 1) * 0.035) / 0.65, 0, 1);
+        const progress = clamp((timeSec - bloomStartTime - (group - 1) * 0.08) / 0.72, 0, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const scale = 0.06 + eased * 0.94;
         x0 = center[0] + (x0 - center[0]) * scale;
