@@ -2,23 +2,69 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buquê 3D em ASCII — Amor Digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Você, Raquel ♥ — Buquê 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="css/buque_3d.css" />
 </head>
 <body>
-  <div class="top-caption">Para Você Raquel <span class="heart">♥</span></div>
+  <header class="top-header">
+    <div class="top-caption">
+      <span class="caption-tag">Feito com carinho</span>
+      <h1>Para Você, Raquel <span class="heart" aria-hidden="true">♥</span></h1>
+    </div>
+  </header>
+
   <canvas id="bouquetCanvas" aria-label="Buquê de flores 3D giratório em ASCII"></canvas>
-  <div class="bottom-message" id="msgBox"></div>
-  <div class="hud">
-    <button id="pauseBtn" type="button" title="Espaço: pausar ou retomar giro">[Espaço] pausar</button>
-    <button id="slowerBtn" type="button" title="- : diminuir velocidade">[-]</button>
-    <button id="fasterBtn" type="button" title="+ : aumentar velocidade">[+]</button>
-    <button id="invertBtn" type="button" title="I : inverter giro">[I] inverter</button>
-    <button id="msgBtn" type="button" title="M : próxima mensagem">[M] mensagem</button>
-    <button id="zoomOutBtn" type="button" title="Afastar câmera">zoom -</button>
-    <button id="zoomInBtn" type="button" title="Aproximar câmera">zoom +</button>
-    <span class="hint">arraste para girar · scroll para zoom</span>
+
+  <section class="bottom-overlay" aria-label="Mensagens e controles do buquê">
+    <div class="message-card" id="messageCard">
+      <button id="prevMsgBtn" class="msg-nav" type="button" aria-label="Mensagem anterior">‹</button>
+      <div class="message-content">
+        <p class="bottom-message" id="msgBox"></p>
+        <div class="msg-dots" id="msgDots" aria-hidden="true"></div>
+      </div>
+      <button id="nextMsgBtn" class="msg-nav" type="button" aria-label="Próxima mensagem">›</button>
+    </div>
+
+    <div class="hud" role="toolbar" aria-label="Controles do buquê">
+      <button id="pauseBtn" type="button" title="Espaço: pausar ou retomar giro">Pausar</button>
+      <button id="slowerBtn" type="button" title="- : diminuir velocidade" aria-label="Diminuir velocidade">− Vel</button>
+      <button id="fasterBtn" type="button" title="+ : aumentar velocidade" aria-label="Aumentar velocidade">+ Vel</button>
+      <button id="invertBtn" type="button" title="I : inverter giro">Inverter</button>
+      <button id="zoomOutBtn" type="button" title="Afastar câmera" aria-label="Afastar zoom">Zoom −</button>
+      <button id="zoomInBtn" type="button" title="Aproximar câmera" aria-label="Aproximar zoom">Zoom +</button>
+      <button id="burstBtn" type="button" class="btn-accent" title="Soltar chuva de corações">♥ Carinho</button>
+      <button id="letterBtn" type="button" class="btn-accent" title="Abrir cartinha especial">💌 Cartinha</button>
+      <button id="musicBtn" type="button" title="Tocar ou pausar melodia suave">♪ Música</button>
+      <span class="hint">arraste para girar · scroll ou pinça para zoom</span>
+    </div>
+  </section>
+
+  <!-- Modal Cartinha Romântica -->
+  <div class="letter-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+    <div class="letter-card">
+      <button id="closeLetterBtn" class="letter-close" type="button" aria-label="Fechar cartinha">✕</button>
+      <div class="letter-seal" aria-hidden="true">♥</div>
+      <p class="letter-kicker">Uma pequena lembrança</p>
+      <h2 id="letterTitle">Para Você, Raquel</h2>
+      <p class="letter-body">
+        Mesmo através de linhas de código, quis transformar esse cantinho em um buquê que nunca murcha.
+        Cada flor girando aqui carrega um desejo sincero de que seus dias sejam sempre leves, iluminados
+        e cheios de motivos para sorrir.
+      </p>
+      <p class="letter-sign">Com todo carinho ♥</p>
+      <div class="letter-actions">
+        <button id="letterHeartsBtn" type="button" class="btn-letter-primary">
+          Soltar mais corações ♥
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="js/buque_3d.js"></script>

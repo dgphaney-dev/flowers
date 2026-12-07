@@ -1,32 +1,17 @@
-# Buquê 3D em ASCII — Amor Digital
+# Buquê 3D para Raquel — Amor Digital
 
-Um buquê de flores 3D giratório, renderizado em arte ASCII no canvas, feito com HTML, CSS e JavaScript puro.
+Um buquê de flores 3D giratório em arte ASCII renderizado em Canvas 2D com vidro translúcido, chuva de corações, cartinha especial e melodia suave em Web Audio.
 
-## Como executar
+## Recursos
 
-Abra o arquivo `buque_3d.html` em um navegador moderno.
+- **Buquê 3D detalhado:** 16 flores coloridas (incluindo rosa central no topo), folhagens, raminhos de mosquitinho, papel embrulho plissado e laço 3D de cetim.
+- **Atmosfera romântica:** fundo degradê noturno com luz bokeh, estrelinhas cintilantes, corações flutuantes e chuva interativa de corações (`♥ Carinho`).
+- **Cartinha especial (`💌 Cartinha`):** modal romântico com dedicatória.
+- **Melodia suave (`♪ Música`):** caixinha de música sintetizada em Web Audio API (sem dependências externas).
+- **Controles completos no desktop e no celular:** arrastar para girar, scroll ou pinça de dois dedos para zoom, pausar (`Espaço`), velocidade (`+ / -`), inverter giro (`I`), navegar mensagens (`M` ou setas) e abrir a cartinha.
 
-## Controles
+## Estrutura
 
-- **Espaço**: pausar/retomar o giro
-- **+ / -**: aumentar/diminuir a velocidade
-- **I**: inverter o sentido do giro
-- **M**: trocar para a próxima mensagem
-- **Zoom + / -**: aproximar/afastar
-- **Arrastar**: girar manualmente
-- **Scroll**: zoom
-
-> Em telas mobile, os botões de controle ficam ocultos e apenas a mensagem é exibida.
-
-## Estrutura do projeto
-
-- `buque_3d.html` — página principal
-- `css/buque_3d.css` — estilos e layout
-- `js/buque_3d.js` — modelo 3D do buquê, renderização ASCII e animação
-
-## Personalização
-
-- **Dedicatória (topo):** edite o texto em `.top-caption` no `buque_3d.html`.
-- **Mensagens:** edite o array `MENSAJES` em `js/buque_3d.js`.
-- **Flores (tipos, cores, quantidade e posição):** ajuste `FLOWER_TYPES` e `flowerLayout` em `js/buque_3d.js`.
-- **Papel/caule/folhas:** ajuste a função `buildBouquetModel()` em `js/buque_3d.js`.
+- `index.html` e `buque_3d.html` — página principal
+- `css/buque_3d.css` — layout responsivo, glassmorphism e animações
+- `js/buque_3d.js` — modelo 3D, partículas, renderizador ASCII, áudio e interações
