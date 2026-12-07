@@ -5,78 +5,82 @@
   // 1. Mensagens Românticas, Rampas ASCII e Paletas Vibrantes
   // =========================================================================
   const MENSAJES = [
-    "Cada flor aqui carrega um pensamento bonito sobre você",
-    "Se eu pudesse te dar flores todos os dias, começaria por este buquê",
-    "Mesmo em código, cada pétala foi feita para arrancar um sorriso seu",
-    "Que seu dia seja tão colorido e leve quanto este jardim",
+    "Cada flor aqui carrega um pensamento bonito sobre voc\u00ea",
+    "Se eu pudesse te dar flores todos os dias, come\u00e7aria por este buqu\u00ea",
+    "Mesmo em c\u00f3digo, cada p\u00e9tala foi feita para arrancar um sorriso seu",
+    "Que seu dia seja t\u00e3o colorido e leve quanto este jardim",
     "Feito linha por linha, pensando em cada detalhe seu",
   ];
 
-  const ASCII_RAMP = " .,:;-=+*#%@";
+  // Rampa orgânica e luminosa para pétalas; folhas e embrulho usam caracteres sutis
+  const ASCII_RAMP = " .,:;+*oO@";
   const RAMP_CODES = Array.from(ASCII_RAMP, (c) => c.charCodeAt(0));
   const CHAR_CODE_PIPE = "|".charCodeAt(0);
-  const CHAR_CODE_SLASH = "/".charCodeAt(0);
-  const CHAR_CODE_STAR = "*".charCodeAt(0);
   const CHAR_CODE_DOT = ".".charCodeAt(0);
+  const CHAR_CODE_COLON = ":".charCodeAt(0);
+  const CHAR_CODE_SEMI = ";".charCodeAt(0);
   const CHAR_CODE_PLUS = "+".charCodeAt(0);
-  const CHAR_CODE_HEART = "♥".charCodeAt(0);
-  const CHAR_CODE_FLOWER = "✿".charCodeAt(0);
-  const CHAR_CODE_SPARK = "✦".charCodeAt(0);
+  const CHAR_CODE_STAR = "*".charCodeAt(0);
+  const CHAR_CODE_TILDE = "~".charCodeAt(0);
+  const CHAR_CODE_BULLET = "\u2022".charCodeAt(0);
+  const CHAR_CODE_HEART = "\u2665".charCodeAt(0);
+  const CHAR_CODE_FLOWER = "\u273f".charCodeAt(0);
+  const CHAR_CODE_SPARK = "\u2726".charCodeAt(0);
 
   const CHAR_STR_CACHE = new Map();
-  for (const ch of (ASCII_RAMP + "|/\\:;!o♥·✿✦")) {
+  for (const ch of (ASCII_RAMP + "|/\\:;!o\u2022~\u2665\u00b7\u273f\u2726")) {
     CHAR_STR_CACHE.set(ch.charCodeAt(0), ch);
   }
 
   const FLOWER_TYPES = {
     sunflowerGold: {
-      petalInner: [255, 162, 0],
-      petalOuter: [255, 224, 52],
-      petalEdge: [255, 248, 165],
-      center: [122, 56, 8],
-      centerHi: [216, 132, 26],
+      petalInner: [255, 174, 10],
+      petalOuter: [255, 234, 64],
+      petalEdge: [255, 254, 196],
+      center: [186, 88, 18],
+      centerHi: [255, 162, 48],
     },
     crimsonRose: {
-      petalInner: [148, 8, 36],
-      petalOuter: [236, 30, 74],
-      petalEdge: [255, 134, 164],
-      center: [88, 4, 22],
-      centerHi: [204, 28, 64],
+      petalInner: [192, 16, 58],
+      petalOuter: [255, 56, 112],
+      petalEdge: [255, 212, 232],
+      center: [128, 12, 42],
+      centerHi: [255, 168, 206],
     },
     magentaDaisy: {
-      petalInner: [192, 22, 112],
-      petalOuter: [255, 82, 174],
-      petalEdge: [255, 182, 224],
-      center: [244, 188, 32],
-      centerHi: [255, 236, 120],
+      petalInner: [218, 36, 134],
+      petalOuter: [255, 108, 198],
+      petalEdge: [255, 224, 244],
+      center: [255, 198, 28],
+      centerHi: [255, 248, 152],
     },
     violetRose: {
-      petalInner: [92, 34, 184],
-      petalOuter: [158, 88, 255],
-      petalEdge: [222, 190, 255],
-      center: [62, 18, 132],
-      centerHi: [194, 148, 255],
+      petalInner: [134, 64, 228],
+      petalOuter: [198, 138, 255],
+      petalEdge: [246, 228, 255],
+      center: [255, 208, 64],
+      centerHi: [255, 248, 178],
     },
     whiteDaisy: {
-      petalInner: [182, 194, 218],
-      petalOuter: [242, 246, 255],
+      petalInner: [214, 226, 248],
+      petalOuter: [248, 252, 255],
       petalEdge: [255, 255, 255],
-      center: [248, 180, 26],
-      centerHi: [255, 232, 110],
+      center: [255, 178, 22],
+      centerHi: [255, 244, 138],
     },
     coralBloom: {
-      petalInner: [208, 60, 22],
-      petalOuter: [255, 122, 56],
-      petalEdge: [255, 198, 134],
-      center: [144, 42, 12],
-      centerHi: [255, 202, 78],
+      petalInner: [244, 84, 34],
+      petalOuter: [255, 150, 82],
+      petalEdge: [255, 228, 178],
+      center: [255, 204, 72],
+      centerHi: [255, 246, 178],
     },
     blushPink: {
-      petalInner: [216, 68, 124],
-      petalOuter: [255, 140, 186],
-      petalEdge: [255, 216, 234],
-      center: [168, 34, 86],
-      centerHi: [255, 216, 132],
+      petalInner: [244, 92, 156],
+      petalOuter: [255, 168, 214],
+      petalEdge: [255, 240, 250],
+      center: [255, 206, 58],
+      centerHi: [255, 248, 168],
     },
   };
 
@@ -110,10 +114,10 @@
   }
 
   // =========================================================================
-  // 2. Construtor do Modelo 3D do Buquê (Alta Densidade + Laço 3D)
+  // 2. Construtor do Buquê 3D — Flores Voltadas para Você + Base Fechada
   // =========================================================================
   class PointCloud {
-    constructor(cap = 42000) {
+    constructor(cap = 60000) {
       this.cap = cap;
       this.len = 0;
       this.x = new Float32Array(cap);
@@ -159,118 +163,114 @@
   }
 
   function buildBouquetModel() {
-    const cloud = new PointCloud(46000);
+    const cloud = new PointCloud(96000);
     const tmpC = [0, 0, 0];
 
-    // --- A. Hastes Verdes na Base (y = -0.92 .. -0.60) ---
-    const stemCount = 11;
+    // --- A. Hastes Verdes na Base (y = -0.66 .. -0.48) ---
+    const stemCount = 9;
     for (let s = 0; s < stemCount; s++) {
       const ang = (s / stemCount) * Math.PI * 2;
-      const rad = s === 0 ? 0.0 : 0.036;
+      const rad = s === 0 ? 0.0 : 0.024;
       const sx0 = Math.cos(ang) * rad;
       const sz0 = Math.sin(ang) * rad;
-      for (let iy = 0; iy <= 24; iy++) {
-        const t = iy / 24;
-        const y = lerp(-0.92, -0.60, t);
-        const flare = 0.85 + t * 0.44;
+      for (let iy = 0; iy <= 18; iy++) {
+        const t = iy / 18;
+        const y = lerp(-0.66, -0.48, t);
+        const flare = 0.86 + t * 0.32;
         const x = sx0 * flare;
         const z = sz0 * flare;
-        const shadeG = 115 + t * 78 + (s % 2) * 20;
-        cloud.add(x, y, z, x, 0.15, z, 32, shadeG, 50, CHAR_CODE_PIPE, 0.25);
+        const shadeG = 140 + t * 76;
+        cloud.add(x, y, z, x, 0.2, z, 42, shadeG, 64, CHAR_CODE_PIPE, 0.22);
       }
     }
 
-    // --- B. Cone de Papel Embrulho Plissado (Rosa, Vinho & Pérola) ---
-    const coneRings = 54;
-    const coneSegs = 82;
+    // --- B. Cone de Embrulho Delicado Sob as Flores (r máx 0.27 < anel de flores 0.32!) ---
+    const coneRings = 72;
+    const coneSegs = 104;
     for (let ir = 0; ir <= coneRings; ir++) {
       const v = ir / coneRings;
-      const y = lerp(-0.62, -0.04, v);
-      const baseRadius = lerp(0.06, 0.44, Math.pow(v, 0.85));
+      const y = lerp(-0.50, -0.07, v);
+      const ruffleFlare = v > 0.88 ? Math.pow((v - 0.88) / 0.12, 1.4) * 0.024 : 0;
+      const baseRadius = lerp(0.048, 0.242, Math.pow(v, 0.86)) + ruffleFlare;
       for (let is = 0; is < coneSegs; is++) {
         const theta = (is / coneSegs) * Math.PI * 2;
-        const pleat = Math.sin(theta * 14 + v * 1.4) * 0.019 * (0.3 + v);
-        const rimLift = Math.sin(theta * 7) * 0.026 * Math.pow(v, 3.0);
+        const pleat = Math.sin(theta * 14 + v * 0.9) * 0.008 * (0.35 + v);
+        const rimWave = Math.sin(theta * 9) * 0.010 * Math.pow(v, 3.2);
         const r = baseRadius + pleat;
         const x = Math.cos(theta) * r;
         const z = Math.sin(theta) * r;
-        const py = y + rimLift;
+        const py = y + rimWave;
 
-        const stripe = 0.5 + 0.5 * Math.sin(theta * 6 + v * 3.5);
+        const stripe = 0.5 + 0.5 * Math.sin(theta * 7 + v * 2.4);
         const foldGlow = 0.5 + 0.5 * Math.cos(theta * 14);
         let cr, cg, cb;
-        if (v < 0.09) {
-          // Cintura da fita de cetim
-          cr = 248; cg = 48; cb = 104;
-        } else if (v > 0.89 && foldGlow > 0.46) {
-          // Borda superior perolada
-          cr = 255; cg = 228; cb = 238;
-        } else if (stripe > 0.62) {
-          cr = lerp(244, 255, foldGlow);
-          cg = lerp(182, 236, foldGlow);
-          cb = lerp(202, 244, foldGlow);
-        } else if (stripe > 0.28) {
-          cr = lerp(224, 252, foldGlow);
-          cg = lerp(74, 134, foldGlow);
-          cb = lerp(116, 164, foldGlow);
+        let charCode = CHAR_CODE_COLON;
+        let bias = 0.18;
+        if (v >= 0.21 && v <= 0.30) {
+          // Fita de cetim rosa vivo na cintura do embrulho
+          cr = 255; cg = 74; cb = 152;
+          charCode = CHAR_CODE_STAR;
+          bias = 0.30;
+        } else if (v > 0.89) {
+          cr = 255; cg = 236; cb = 246;
+          charCode = is % 2 === 0 ? CHAR_CODE_TILDE : CHAR_CODE_PLUS;
+          bias = 0.24;
+        } else if (stripe > 0.48) {
+          cr = lerp(238, 255, foldGlow);
+          cg = lerp(206, 238, foldGlow);
+          cb = lerp(224, 248, foldGlow);
+          charCode = foldGlow > 0.48 ? CHAR_CODE_PLUS : CHAR_CODE_COLON;
         } else {
-          cr = lerp(164, 218, foldGlow);
-          cg = lerp(26, 56, foldGlow);
-          cb = lerp(66, 94, foldGlow);
+          cr = lerp(226, 252, foldGlow);
+          cg = lerp(152, 198, foldGlow);
+          cb = lerp(186, 224, foldGlow);
+          charCode = foldGlow > 0.52 ? CHAR_CODE_SEMI : CHAR_CODE_COLON;
         }
 
-        cloud.add(x, py, z, Math.cos(theta), -0.34, Math.sin(theta), cr, cg, cb, 0, 0.22);
+        cloud.add(x, py, z, Math.cos(theta), 0.22, Math.sin(theta), cr, cg, cb, charCode, bias);
       }
     }
 
-    // --- B2. Laço de Cetim 3D na Frente do Embrulho ---
-    const bowY = -0.58;
-    const bowZ = 0.075;
-    // Nó central do laço
-    for (let ia = 0; ia <= 10; ia++) {
-      for (let ib = -3; ib <= 3; ib++) {
-        const ax = (ia / 10 - 0.5) * 0.05;
-        const ay = bowY + (ib / 3) * 0.025;
-        const az = bowZ + 0.015;
-        cloud.add(ax, ay, az, 0, 0.2, 1, 255, 86, 138, 0, 0.35);
+    // --- B2. Laço de Cetim 3D Bem Visível na Frente (+Z) ---
+    const bowV = 0.255;
+    const bowY = lerp(-0.50, -0.07, bowV);
+    const coneRAtBow = lerp(0.048, 0.242, Math.pow(bowV, 0.86));
+    const bowZ = coneRAtBow + 0.042;
+
+    for (let ia = -3; ia <= 3; ia++) {
+      for (let ib = -2; ib <= 2; ib++) {
+        cloud.add(ia * 0.008, bowY + ib * 0.008, bowZ + 0.016, 0, 0.2, 1, 255, 168, 210, CHAR_CODE_BULLET, 0.34);
       }
     }
-    // Duas alças do laço (esquerda e direita) + fitas caídas
     for (const side of [-1, 1]) {
-      for (let iu = 0; iu <= 20; iu++) {
-        const t = (iu / 20) * Math.PI * 2;
-        const lx = side * (0.048 + Math.sin(t * 0.5) * 0.095);
-        const ly = bowY + Math.sin(t) * 0.042;
-        const lz = bowZ + Math.cos(t * 0.5) * 0.028;
+      for (let iu = 0; iu <= 30; iu++) {
+        const t = (iu / 30) * Math.PI * 2;
+        const lx = side * (0.034 + Math.sin(t * 0.5) * 0.106);
+        const ly = bowY + Math.sin(t) * 0.046;
+        const lz = bowZ + Math.cos(t * 0.5) * 0.016;
         for (let w = -1; w <= 1; w++) {
-          cloud.add(lx, ly + w * 0.008, lz, side * 0.3, w * 0.3, 0.9, 255, 64 + Math.abs(w) * 18, 122, 0, 0.32);
+          cloud.add(lx, ly + w * 0.008, lz, side * 0.25, w * 0.25, 0.95, 255, 92 + Math.abs(w) * 32, 158, CHAR_CODE_STAR, 0.30);
         }
       }
-      // Fita caindo
-      for (let id = 0; id <= 14; id++) {
-        const u = id / 14;
-        const tx = side * (0.022 + u * 0.085);
-        const ty = bowY - u * 0.20;
-        const tz = bowZ + 0.012 - u * 0.012 + Math.sin(u * Math.PI) * 0.014;
-        cloud.add(tx, ty, tz, side * 0.2, 0.1, 0.96, 245, 52, 112, 0, 0.28);
+      for (let id = 0; id <= 18; id++) {
+        const u = id / 18;
+        const tx = side * (0.020 + u * 0.086);
+        const ty = bowY - u * 0.155;
+        const tz = bowZ + 0.012 - u * 0.020 + Math.sin(u * Math.PI) * 0.014;
+        cloud.add(tx, ty, tz, side * 0.15, 0.1, 0.98, 255, 86, 150, CHAR_CODE_STAR, 0.28);
       }
     }
 
-    // --- C. Folhagem Verde Rica + Raminhos Mosquitinho ---
-    const leafCount = 34;
+    // --- C. Colar de Folhas Verdes Delicadas Saindo Sob a Borda das Flores ---
+    const leafCount = 14;
     for (let l = 0; l < leafCount; l++) {
-      const theta = (l / leafCount) * Math.PI * 2 + seededRand(l * 5.3) * 0.18;
-      const tier = l % 3;
-      const startY = tier === 0 ? -0.07 : tier === 1 ? 0.09 : 0.27;
-      const startR = tier === 0 ? 0.35 : tier === 1 ? 0.37 : 0.25;
-      const len = tier === 2 ? 0.35 : 0.29;
-      const wid = 0.075;
+      const theta = (l / leafCount) * Math.PI * 2 + 0.22;
+      const startY = -0.09;
+      const startR = 0.23;
+      const len = 0.205;
+      const wid = 0.050;
 
-      const [ax, ay, az] = normalize(
-        Math.cos(theta) * (tier === 2 ? 0.56 : 0.92),
-        tier === 2 ? 0.88 : 0.42,
-        Math.sin(theta) * (tier === 2 ? 0.56 : 0.92)
-      );
+      const [ax, ay, az] = normalize(Math.cos(theta) * 0.96, -0.22, Math.sin(theta) * 0.96);
       let [bx, by, bz] = cross(ax, ay, az, 0, 1, 0);
       if (Math.hypot(bx, by, bz) < 0.08) [bx, by, bz] = [1, 0, 0];
       [bx, by, bz] = normalize(bx, by, bz);
@@ -279,86 +279,134 @@
       const ox = Math.cos(theta) * startR;
       const oz = Math.sin(theta) * startR;
 
-      for (let iu = 0; iu <= 12; iu++) {
-        const u = iu / 12;
-        const profile = Math.sin(u * Math.PI) * (1 - 0.25 * u);
-        const arch = -0.08 * u * u;
+      for (let iu = 0; iu <= 11; iu++) {
+        const u = iu / 11;
+        const profile = Math.sin(u * Math.PI) * (1 - 0.18 * u);
         for (let iv = -3; iv <= 3; iv++) {
           const v = iv / 3;
           const lat = v * wid * profile;
-          const fold = Math.abs(v) * 0.025 * profile;
-          const px = ox + ax * len * u + bx * lat + cx * (arch + fold);
-          const py = startY + ay * len * u + by * lat + cy * (arch + fold);
-          const pz = oz + az * len * u + bz * lat + cz * (arch + fold);
-          const nx = cx + bx * v * 0.35 + ax * 0.2;
-          const ny = cy + by * v * 0.35 + ay * 0.2 + 0.3;
-          const nz = cz + bz * v * 0.35 + az * 0.2;
+          const fold = Math.abs(v) * 0.010 * profile;
+          const px = ox + ax * len * u + bx * lat + cx * fold;
+          const py = startY + ay * len * u + by * lat + cy * fold;
+          const pz = oz + az * len * u + bz * lat + cz * fold;
 
-          const greenBoost = 0.42 + 0.58 * u + (1 - Math.abs(v)) * 0.25;
-          const r = 24 + greenBoost * 46;
-          const g = 96 + greenBoost * 120;
-          const b = 38 + greenBoost * 48;
-          cloud.add(px, py, pz, nx, ny, nz, r, g, b, 0, 0.16);
+          const greenBoost = 0.35 + 0.55 * u + (1 - Math.abs(v)) * 0.20;
+          const r = 24 + greenBoost * 36;
+          const g = 104 + greenBoost * 108;
+          const b = 42 + greenBoost * 46;
+          const leafChar = Math.abs(v) < 0.45 ? CHAR_CODE_SEMI : CHAR_CODE_COLON;
+          cloud.add(px, py, pz, cx, cy + 0.6, cz, r, g, b, leafChar, -0.02);
         }
       }
     }
 
-    // Raminhos delicados com pontinhos florais no topo
-    for (let sp = 0; sp < 16; sp++) {
-      const theta = (sp / 16) * Math.PI * 2 + seededRand(sp * 11.1) * 0.25;
-      const lean = 0.10 + seededRand(sp * 17.7) * 0.20;
-      const height = 0.16 + seededRand(sp * 23.3) * 0.14;
-      const ox = Math.cos(theta) * 0.17;
-      const oy = 0.54;
-      const oz = Math.sin(theta) * 0.17;
-      const dx = Math.cos(theta) * lean;
-      const dz = Math.sin(theta) * lean;
-
-      for (let k = 0; k <= 14; k++) {
-        const u = k / 14;
-        const px = ox + dx * u + Math.sin(u * 2.2) * Math.cos(theta) * 0.04;
-        const py = oy + height * u;
-        const pz = oz + dz * u + Math.sin(u * 2.2) * Math.sin(theta) * 0.04;
-        if (k < 11) {
-          cloud.add(px, py, pz, dx, 0.8, dz, 48, 182 + u * 55, 72, CHAR_CODE_SLASH, 0.2);
-        } else {
-          const tint = sp % 3;
-          const fr = 255;
-          const fg = tint === 0 ? 252 : tint === 1 ? 174 : 232;
-          const fb = tint === 0 ? 255 : tint === 1 ? 212 : 118;
-          cloud.add(px, py, pz, 0, 1, 0, fr, fg, fb, CHAR_CODE_STAR, 0.42);
-        }
+    // Almofada verde suave fechando o interior do cone atrás das flores
+    for (let ir = 0; ir <= 12; ir++) {
+      const rf = ir / 12;
+      const pts = ir === 0 ? 1 : ir * 8;
+      const rad = rf * 0.24;
+      for (let ip = 0; ip < pts; ip++) {
+        const a = (ip / pts) * Math.PI * 2;
+        const px = Math.cos(a) * rad;
+        const pz = Math.sin(a) * rad;
+        const py = -0.07 + Math.sqrt(Math.max(0, 1 - rf * rf)) * 0.18;
+        cloud.add(px, py, pz, 0, 1, 0, 20, 74, 34, CHAR_CODE_COLON, -0.20);
       }
     }
 
-    // --- D. Flores 3D Multicoloridas de Alta Densidade no Domo ---
+    // --- D. Flores 3D Cheias (Margaridas Duplas, Flores de 5 Pétalas e Rosas) ---
     let activeFlowerGroup = 0;
 
-    function addDaisyFlower(cx, cy, cz, ax, ay, az, radius, petalCount, pal) {
+    function buildFlowerBasis(ax, ay, az) {
       let [bx, by, bz] = cross(ax, ay, az, 0, 1, 0);
       if (Math.hypot(bx, by, bz) < 0.08) [bx, by, bz] = [1, 0, 0];
       [bx, by, bz] = normalize(bx, by, bz);
       const [ux, uy, uz] = cross(bx, by, bz, ax, ay, az);
+      return [bx, by, bz, ux, uy, uz];
+    }
 
-      const centerR = radius * 0.30;
+    function addFlowerCenter(cx, cy, cz, ax, ay, az, bx, by, bz, ux, uy, uz, centerR, pal) {
       for (let ir = 0; ir <= 5; ir++) {
         const rf = ir / 5;
-        const ringPts = ir === 0 ? 1 : ir * 7;
+        const ringPts = ir === 0 ? 1 : ir * 8;
         for (let ip = 0; ip < ringPts; ip++) {
           const a = (ip / ringPts) * Math.PI * 2;
           const cr = rf * centerR;
-          const domeLift = Math.sqrt(Math.max(0, 1 - rf * rf)) * centerR * 0.58;
+          const domeLift = Math.sqrt(Math.max(0, 1 - rf * rf)) * centerR * 0.74;
           const px = cx + (bx * Math.cos(a) + ux * Math.sin(a)) * cr + ax * domeLift;
           const py = cy + (by * Math.cos(a) + uy * Math.sin(a)) * cr + ay * domeLift;
           const pz = cz + (bz * Math.cos(a) + uz * Math.sin(a)) * cr + az * domeLift;
-          mix3(pal.center, pal.centerHi, 1 - rf * 0.62, tmpC);
-          cloud.add(px, py, pz, ax, ay, az, tmpC[0], tmpC[1], tmpC[2], 0, 0.25, activeFlowerGroup);
+          mix3(pal.center, pal.centerHi, 1 - rf * 0.42, tmpC);
+          const cc = ir >= 4 ? CHAR_CODE_STAR : CHAR_CODE_BULLET;
+          cloud.add(px, py, pz, ax, ay, az, tmpC[0], tmpC[1], tmpC[2], cc, 0.26, activeFlowerGroup);
         }
       }
+    }
 
+    function addDaisyFlower(cx, cy, cz, ax, ay, az, radius, petalCount, pal) {
+      const [bx, by, bz, ux, uy, uz] = buildFlowerBasis(ax, ay, az);
+      const centerR = radius * 0.27;
+      addFlowerCenter(cx, cy, cz, ax, ay, az, bx, by, bz, ux, uy, uz, centerR, pal);
+
+      // Camada dupla: camada traseira intercalada fecha vãos; camada frontal brilha com bordas recortadas
+      for (const layer of [0, 1]) {
+        const isFront = layer === 1;
+        const phase = isFront ? 0 : Math.PI / petalCount;
+        const layerZLift = isFront ? 0.045 * radius : -0.015 * radius;
+        const reach = isFront ? 0.80 : 0.76;
+        const baseWidthMul = isFront ? 0.165 : 0.185;
+
+        for (let p = 0; p < petalCount; p++) {
+          const ang = (p / petalCount) * Math.PI * 2 + phase;
+          const dirX = bx * Math.cos(ang) + ux * Math.sin(ang);
+          const dirY = by * Math.cos(ang) + uy * Math.sin(ang);
+          const dirZ = bz * Math.cos(ang) + uz * Math.sin(ang);
+          const latX = -bx * Math.sin(ang) + ux * Math.cos(ang);
+          const latY = -by * Math.sin(ang) + uy * Math.cos(ang);
+          const latZ = -bz * Math.sin(ang) + uz * Math.cos(ang);
+
+          for (let iu = 0; iu <= 14; iu++) {
+            const u = iu / 14;
+            const rDist = centerR * 0.90 + u * radius * reach;
+            const cup = Math.sin(u * Math.PI * 0.84) * 0.16 * radius + layerZLift;
+            const arch = Math.pow(Math.sin(Math.min(1, u * 1.03) * Math.PI), 0.68);
+            const pW = radius * baseWidthMul * arch * (0.48 + 0.58 * u);
+
+            for (let iv = -4; iv <= 4; iv++) {
+              const v = iv / 4;
+              const cupEdge = Math.abs(v) * 0.036 * radius;
+              const px = cx + dirX * rDist + ax * (cup + cupEdge) + latX * v * pW;
+              const py = cy + dirY * rDist + ay * (cup + cupEdge) + latY * v * pW;
+              const pz = cz + dirZ * rDist + az * (cup + cupEdge) + latZ * v * pW;
+              const nx = ax * 0.78 + dirX * (0.28 + u * 0.18) + latX * v * 0.25;
+              const ny = ay * 0.78 + dirY * (0.28 + u * 0.18) + latY * v * 0.25;
+              const nz = az * 0.78 + dirZ * (0.28 + u * 0.18) + latZ * v * 0.25;
+
+              if (!isFront) {
+                mix3(pal.petalInner, pal.petalOuter, u * 0.75, tmpC);
+                cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, -0.06 + u * 0.14, activeFlowerGroup);
+              } else {
+                if (u < 0.38) mix3(pal.petalInner, pal.petalOuter, u / 0.38, tmpC);
+                else mix3(pal.petalOuter, pal.petalEdge, (u - 0.38) / 0.62, tmpC);
+                const edgeRim = (u > 0.76 || Math.abs(v) > 0.75) ? 0.18 : 0.0;
+                const groove = u < 0.20 ? -0.10 : 0.0;
+                cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, 0.08 + u * 0.12 + edgeRim + groove, activeFlowerGroup);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    function addBlossomFlower(cx, cy, cz, ax, ay, az, radius, petalCount, pal) {
+      const [bx, by, bz, ux, uy, uz] = buildFlowerBasis(ax, ay, az);
+      const centerR = radius * 0.24;
+      addFlowerCenter(cx, cy, cz, ax, ay, az, bx, by, bz, ux, uy, uz, centerR, pal);
+
+      // 5 ou 6 pétalas largas em taça (estilo peônia / cerejeira) cobrindo 100% do disco
       for (let p = 0; p < petalCount; p++) {
         const ang = (p / petalCount) * Math.PI * 2;
-        const layerLift = (p % 2) * 0.06;
+        const stepLift = (p % 2) * 0.032 * radius;
         const dirX = bx * Math.cos(ang) + ux * Math.sin(ang);
         const dirY = by * Math.cos(ang) + uy * Math.sin(ang);
         const dirZ = bz * Math.cos(ang) + uz * Math.sin(ang);
@@ -366,42 +414,58 @@
         const latY = -by * Math.sin(ang) + uy * Math.cos(ang);
         const latZ = -bz * Math.sin(ang) + uz * Math.cos(ang);
 
-        for (let iu = 1; iu <= 10; iu++) {
-          const u = iu / 10;
-          const rDist = centerR * 0.90 + u * radius * 0.80;
-          const cup = (Math.sin(u * Math.PI * 0.82) * 0.19 + layerLift) * radius;
-          const petalProfile = Math.pow(Math.sin(u * Math.PI), 0.55) * (0.82 + 0.18 * u);
-          const pW = radius * 0.20 * petalProfile;
-          for (let iv = -3; iv <= 3; iv++) {
-            const v = iv / 3;
-            const px = cx + dirX * rDist + ax * cup + latX * v * pW;
-            const py = cy + dirY * rDist + ay * cup + latY * v * pW;
-            const pz = cz + dirZ * rDist + az * cup + latZ * v * pW;
-            const nx = ax * 0.8 + dirX * 0.35 + latX * v * 0.2;
-            const ny = ay * 0.8 + dirY * 0.35 + latY * v * 0.2;
-            const nz = az * 0.8 + dirZ * 0.35 + latZ * v * 0.2;
+        for (let iu = 0; iu <= 15; iu++) {
+          const u = iu / 15;
+          const rDist = centerR * 0.85 + u * radius * 0.78;
+          const bowl = (Math.sin(u * Math.PI * 0.82) * 0.22) * radius + stepLift;
+          const round = Math.pow(Math.sin(Math.min(1, u * 0.98) * Math.PI), 0.62);
+          const pW = radius * 0.33 * round * (0.46 + 0.58 * u);
 
-            if (u < 0.45) mix3(pal.petalInner, pal.petalOuter, u / 0.45, tmpC);
-            else mix3(pal.petalOuter, pal.petalEdge, (u - 0.45) / 0.55, tmpC);
+          for (let iv = -5; iv <= 5; iv++) {
+            const v = iv / 5;
+            const cupEdge = (v * v) * 0.065 * radius;
+            const px = cx + dirX * rDist + ax * (bowl + cupEdge) + latX * v * pW;
+            const py = cy + dirY * rDist + ay * (bowl + cupEdge) + latY * v * pW;
+            const pz = cz + dirZ * rDist + az * (bowl + cupEdge) + latZ * v * pW;
+            const nx = ax * 0.75 + dirX * (0.30 + u * 0.16) + latX * v * 0.28;
+            const ny = ay * 0.75 + dirY * (0.30 + u * 0.16) + latY * v * 0.28;
+            const nz = az * 0.75 + dirZ * (0.30 + u * 0.16) + latZ * v * 0.28;
 
-            cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, 0.20, activeFlowerGroup);
+            if (u < 0.40) mix3(pal.petalInner, pal.petalOuter, u / 0.40, tmpC);
+            else mix3(pal.petalOuter, pal.petalEdge, (u - 0.40) / 0.60, tmpC);
+
+            const edgeRim = (u > 0.78 || Math.abs(v) > 0.80) ? 0.18 : 0.0;
+            const petalBias = 0.04 + u * 0.18 + edgeRim;
+            cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, petalBias, activeFlowerGroup);
           }
         }
       }
     }
 
     function addRoseFlower(cx, cy, cz, ax, ay, az, radius, pal) {
-      let [bx, by, bz] = cross(ax, ay, az, 0, 1, 0);
-      if (Math.hypot(bx, by, bz) < 0.08) [bx, by, bz] = [1, 0, 0];
-      [bx, by, bz] = normalize(bx, by, bz);
-      const [ux, uy, uz] = cross(bx, by, bz, ax, ay, az);
+      const [bx, by, bz, ux, uy, uz] = buildFlowerBasis(ax, ay, az);
 
-      const layers = 6;
+      // Botão central aveludado e denso
+      for (let ir = 0; ir <= 4; ir++) {
+        const rf = ir / 4;
+        const ringPts = ir === 0 ? 1 : ir * 7;
+        for (let ip = 0; ip < ringPts; ip++) {
+          const a = (ip / ringPts) * Math.PI * 2;
+          const cr = rf * radius * 0.22;
+          const px = cx + (bx * Math.cos(a) + ux * Math.sin(a)) * cr + ax * radius * 0.26;
+          const py = cy + (by * Math.cos(a) + uy * Math.sin(a)) * cr + ay * radius * 0.26;
+          const pz = cz + (bz * Math.cos(a) + uz * Math.sin(a)) * cr + az * radius * 0.26;
+          mix3(pal.center, pal.centerHi, 1 - rf * 0.45, tmpC);
+          cloud.add(px, py, pz, ax, ay, az, tmpC[0], tmpC[1], tmpC[2], CHAR_CODE_BULLET, 0.18, activeFlowerGroup);
+        }
+      }
+
+      // 3 camadas espiraladas densas com sombra na base e brilho na borda curva superior
+      const layers = 3;
       for (let lay = 0; lay < layers; lay++) {
         const lf = lay / (layers - 1);
         const petalsInLayer = 4 + lay * 2;
-        const layerR = radius * lerp(0.16, 0.94, lf);
-        const tilt = lerp(0.25, 1.18, lf);
+        const layerR = radius * lerp(0.22, 0.74, lf);
         for (let p = 0; p < petalsInLayer; p++) {
           const ang = (p / petalsInLayer) * Math.PI * 2 + lay * 0.85;
           const dirX = bx * Math.cos(ang) + ux * Math.sin(ang);
@@ -411,50 +475,52 @@
           const latY = -by * Math.sin(ang) + uy * Math.cos(ang);
           const latZ = -bz * Math.sin(ang) + uz * Math.cos(ang);
 
-          for (let iu = 0; iu <= 6; iu++) {
-            const u = iu / 6;
-            const arcW = (u - 0.5) * radius * lerp(0.32, 0.74, lf);
-            for (let iv = 0; iv <= 5; iv++) {
-              const v = iv / 5;
-              const r = layerR + Math.sin(v * Math.PI * 0.6) * radius * 0.18 * tilt;
-              const h = v * radius * lerp(0.46, 0.36, lf) + Math.cos(u * Math.PI - Math.PI * 0.5) * 0.02;
-              const px = cx + dirX * r + latX * arcW + ax * h;
-              const py = cy + dirY * r + latY * arcW + ay * h;
-              const pz = cz + dirZ * r + latZ * arcW + az * h;
-              const nx = dirX * 0.65 + ax * 0.65;
-              const ny = dirY * 0.65 + ay * 0.65;
-              const nz = dirZ * 0.65 + az * 0.65;
+          for (let iu = 0; iu <= 8; iu++) {
+            const u = iu / 8;
+            const span = (u - 0.5) * radius * lerp(0.36, 0.56, lf);
+            const arcCurve = Math.cos((u - 0.5) * Math.PI) * radius * 0.06;
+            for (let iv = 0; iv <= 6; iv++) {
+              const v = iv / 6;
+              const r = layerR + v * radius * 0.23 + arcCurve;
+              const h = (1 - v) * radius * 0.22 + Math.sin(v * Math.PI * 0.85) * radius * 0.16;
+              const px = cx + dirX * r + latX * span + ax * h;
+              const py = cy + dirY * r + latY * span + ay * h;
+              const pz = cz + dirZ * r + latZ * span + az * h;
+              const nx = dirX * (0.45 + v * 0.35) + ax * 0.72;
+              const ny = dirY * (0.45 + v * 0.35) + ay * 0.72;
+              const nz = dirZ * (0.45 + v * 0.35) + az * 0.72;
 
-              if (lf < 0.45) mix3(pal.center, pal.petalInner, lf / 0.45, tmpC);
-              else if (v < 0.7) mix3(pal.petalInner, pal.petalOuter, (lf - 0.45) / 0.55, tmpC);
-              else mix3(pal.petalOuter, pal.petalEdge, (v - 0.7) / 0.3, tmpC);
+              if (v < 0.35) mix3(pal.petalInner, pal.petalOuter, v / 0.35, tmpC);
+              else mix3(pal.petalOuter, pal.petalEdge, (v - 0.35) / 0.65, tmpC);
 
-              cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, 0.24, activeFlowerGroup);
+              const petalBias = lerp(-0.14, 0.26, v);
+              cloud.add(px, py, pz, nx, ny, nz, tmpC[0], tmpC[1], tmpC[2], 0, petalBias, activeFlowerGroup);
             }
           }
         }
       }
     }
 
-    // 16 flores cheias incluindo a rosa principal bem no topo central!
+    // Domo denso, fofo e cheio derramando bem acima do cone sem colisões
     const flowerLayout = [
-      { kind: "daisy", pal: "sunflowerGold", theta: 0.30, y: 0.03, r: 0.39, size: 0.19, petals: 9 },
-      { kind: "daisy", pal: "blushPink",     theta: 1.35, y: 0.03, r: 0.39, size: 0.19, petals: 9 },
-      { kind: "daisy", pal: "coralBloom",    theta: 2.40, y: 0.03, r: 0.39, size: 0.19, petals: 9 },
-      { kind: "daisy", pal: "violetRose",    theta: 3.45, y: 0.03, r: 0.39, size: 0.19, petals: 9 },
-      { kind: "daisy", pal: "whiteDaisy",    theta: 4.50, y: 0.03, r: 0.39, size: 0.19, petals: 9 },
-      { kind: "daisy", pal: "magentaDaisy",  theta: 5.55, y: 0.03, r: 0.39, size: 0.19, petals: 9 },
-      { kind: "rose",  pal: "crimsonRose",   theta: 0.35, y: 0.27, r: 0.29, size: 0.165 },
-      { kind: "daisy", pal: "violetRose",    theta: 1.61, y: 0.27, r: 0.29, size: 0.165, petals: 9 },
-      { kind: "daisy", pal: "sunflowerGold", theta: 2.87, y: 0.27, r: 0.29, size: 0.165, petals: 9 },
-      { kind: "daisy", pal: "whiteDaisy",    theta: 4.13, y: 0.27, r: 0.29, size: 0.165, petals: 9 },
-      { kind: "rose",  pal: "blushPink",     theta: 5.39, y: 0.27, r: 0.29, size: 0.165 },
-      { kind: "daisy", pal: "coralBloom",    theta: 0.60, y: 0.45, r: 0.18, size: 0.14, petals: 8 },
-      { kind: "daisy", pal: "magentaDaisy",  theta: 2.17, y: 0.45, r: 0.18, size: 0.14, petals: 8 },
-      { kind: "daisy", pal: "whiteDaisy",    theta: 3.74, y: 0.45, r: 0.18, size: 0.14, petals: 8 },
-      { kind: "daisy", pal: "sunflowerGold", theta: 5.31, y: 0.45, r: 0.18, size: 0.14, petals: 8 },
-      // Rosa protagonista no topo central do buquê
-      { kind: "rose",  pal: "crimsonRose",   theta: 0.00, y: 0.56, r: 0.00, size: 0.185 },
+      // Anel 1: 7 flores na saia inferior derramando bem além da boca do cone (r = 0.325 > cone 0.27)
+      { kind: "blossom", pal: "blushPink",     theta: (Math.PI * 2 * 0) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 5, tiltY: 0.26 },
+      { kind: "daisy",   pal: "sunflowerGold", theta: (Math.PI * 2 * 1) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 8, tiltY: 0.26 },
+      { kind: "daisy",   pal: "whiteDaisy",    theta: (Math.PI * 2 * 2) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 8, tiltY: 0.26 },
+      { kind: "blossom", pal: "violetRose",    theta: (Math.PI * 2 * 3) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 5, tiltY: 0.26 },
+      { kind: "rose",    pal: "crimsonRose",   theta: (Math.PI * 2 * 4) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.158, tiltY: 0.26 },
+      { kind: "daisy",   pal: "coralBloom",    theta: (Math.PI * 2 * 5) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 8, tiltY: 0.26 },
+      { kind: "blossom", pal: "magentaDaisy",  theta: (Math.PI * 2 * 6) / 7 + 0.38, y: 0.02, r: 0.325, size: 0.162, petals: 5, tiltY: 0.26 },
+
+      // Anel 2: 5 flores médias preenchendo o ombro em domo redondo suave
+      { kind: "daisy",   pal: "whiteDaisy",    theta: (Math.PI * 2 * 0) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, petals: 8, tiltY: 0.56 },
+      { kind: "rose",    pal: "blushPink",     theta: (Math.PI * 2 * 1) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, tiltY: 0.56 },
+      { kind: "daisy",   pal: "sunflowerGold", theta: (Math.PI * 2 * 2) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, petals: 8, tiltY: 0.56 },
+      { kind: "blossom", pal: "violetRose",    theta: (Math.PI * 2 * 3) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, petals: 5, tiltY: 0.56 },
+      { kind: "rose",    pal: "coralBloom",    theta: (Math.PI * 2 * 4) / 5 + 0.85, y: 0.19, r: 0.215, size: 0.152, tiltY: 0.56 },
+
+      // Rosa vermelha aninhada no topo completando o domo arredondado
+      { kind: "rose",    pal: "crimsonRose",   theta: 0.00, y: 0.30, r: 0.00, size: 0.164, tiltY: 1.0, crownForward: true },
     ];
 
     for (let flowerIndex = 0; flowerIndex < flowerLayout.length; flowerIndex++) {
@@ -464,13 +530,31 @@
       const cz = Math.sin(f.theta) * f.r;
       const cy = f.y;
       cloud.flowerCenters[activeFlowerGroup] = [cx, cy, cz];
-      const [ax, ay, az] = f.r === 0 ? [0, 1, 0] : normalize(cx * 1.25, 0.85, cz * 1.25);
+      const [ax, ay, az] = f.r === 0
+        ? normalize(0, 0.90, f.crownForward ? 0.44 : 0)
+        : normalize(cx * 1.15, f.tiltY, cz * 1.15);
       const pal = FLOWER_TYPES[f.pal];
       if (f.kind === "daisy") {
-        addDaisyFlower(cx, cy, cz, ax, ay, az, f.size, f.petals || 10, pal);
+        addDaisyFlower(cx, cy, cz, ax, ay, az, f.size, f.petals || 8, pal);
+      } else if (f.kind === "blossom") {
+        addBlossomFlower(cx, cy, cz, ax, ay, az, f.size, f.petals || 5, pal);
       } else {
         addRoseFlower(cx, cy, cz, ax, ay, az, f.size, pal);
       }
+    }
+
+    // Mosquitinho delicado em pequenos buquês entre as flores
+    for (let sp = 0; sp < 14; sp++) {
+      const theta = (sp / 14) * Math.PI * 2 + 0.10;
+      const r = sp % 2 === 0 ? 0.295 : 0.165;
+      const py = sp % 2 === 0 ? 0.09 : 0.26;
+      const cx = Math.cos(theta) * r;
+      const cz = Math.sin(theta) * r;
+      const tint = sp % 3;
+      const fg = tint === 0 ? 252 : tint === 1 ? 214 : 244;
+      const fb = tint === 0 ? 255 : tint === 1 ? 236 : 196;
+      cloud.add(cx, py, cz, cx, 1, cz, 255, fg, fb, CHAR_CODE_FLOWER, 0.28);
+      cloud.add(cx * 1.06, py + 0.015, cz * 1.06, cx, 1, cz, 255, fg, fb, CHAR_CODE_DOT, 0.24);
     }
 
     return cloud;
@@ -481,7 +565,7 @@
   // =========================================================================
   // 3. Atmosfera: Estrelas, Corações Flutuantes e Explosão Interativa
   // =========================================================================
-  const STAR_CHARS = [CHAR_CODE_DOT, CHAR_CODE_STAR, CHAR_CODE_PLUS, "·".charCodeAt(0)];
+  const STAR_CHARS = [CHAR_CODE_DOT, CHAR_CODE_STAR, CHAR_CODE_PLUS, "\u00b7".charCodeAt(0)];
   const STAR_COLORS = [
     [255, 255, 255],
     [255, 218, 128],
@@ -492,7 +576,7 @@
 
   function createAtmosphere() {
     const stars = [];
-    for (let i = 0; i < 125; i++) {
+    for (let i = 0; i < 115; i++) {
       const col = STAR_COLORS[i % STAR_COLORS.length];
       stars.push({
         xNorm: seededRand(i * 3.7),
@@ -505,12 +589,12 @@
     }
 
     const hearts = [];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 16; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       hearts.push({
-        baseX: 0.5 + side * (0.18 + seededRand(i * 5.7) * 0.28),
+        baseX: 0.5 + side * (0.24 + seededRand(i * 5.7) * 0.22),
         yOffset: seededRand(i * 9.3),
-        speed: 0.022 + seededRand(i * 15.1) * 0.024,
+        speed: 0.022 + seededRand(i * 15.1) * 0.022,
         swayPhase: seededRand(i * 21.7) * Math.PI * 2,
         r: 255,
         g: 82 + Math.floor(seededRand(i * 27.1) * 70),
@@ -526,7 +610,7 @@
 
   function triggerHeartBurst(count = 34) {
     for (let i = 0; i < count; i++) {
-      const angle = (Math.random() * Math.PI * 2);
+      const angle = Math.random() * Math.PI * 2;
       const speed = 0.08 + Math.random() * 0.24;
       const palettePick = i % 3;
       burstParticles.push({
@@ -563,13 +647,16 @@
     }
 
     resize(width, height) {
-      const targetCellH = clamp(Math.round(height / 90), 7, 11);
+      const mobileLayout = width <= 640;
+      const targetCellH = mobileLayout
+        ? clamp(Math.round(width / 72), 5, 7)
+        : clamp(Math.round(height / 118), 6, 9);
       this.cellH = targetCellH;
-      this.fontSize = Math.round(targetCellH * 1.12);
-      this.cellW = Math.max(4.5, targetCellH * 0.61);
+      this.fontSize = Math.round(targetCellH * 1.16);
+      this.cellW = Math.max(3.6, targetCellH * 0.60);
 
-      this.cols = Math.max(44, Math.floor(width / this.cellW));
-      this.rows = Math.max(32, Math.floor(height / this.cellH));
+      this.cols = Math.max(48, Math.floor(width / this.cellW));
+      this.rows = Math.max(36, Math.floor(height / this.cellH));
       this.offsetX = (width - this.cols * this.cellW) * 0.5;
       this.offsetY = (height - this.rows * this.cellH) * 0.5;
 
@@ -613,25 +700,23 @@
     }
 
     render(ctx, width, height, timeSec) {
-      // Fundo degradê noturno romântico + aura pulsante atrás do buquê
       const cx = width * 0.5;
-      const cy = height * (width <= 640 ? 0.43 : 0.45);
+      const cy = height * (width <= 640 ? 0.44 : 0.46);
       const pulse = 0.88 + 0.12 * Math.sin(timeSec * 1.4);
       const maxR = Math.max(width, height) * 0.72;
 
       const bgGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, maxR);
-      bgGrad.addColorStop(0, `rgba(54, 12, 42, ${0.95 * pulse})`);
-      bgGrad.addColorStop(0.36, "rgba(20, 5, 22, 0.96)");
+      bgGrad.addColorStop(0, `rgba(62, 14, 48, ${0.95 * pulse})`);
+      bgGrad.addColorStop(0.36, "rgba(22, 5, 24, 0.96)");
       bgGrad.addColorStop(0.72, "#09020b");
       bgGrad.addColorStop(1, "#030105");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Luz bokeh suave atrás das flores
-      const haloR = Math.min(width, height) * 0.36 * pulse;
-      const auraGrad = ctx.createRadialGradient(cx, cy - haloR * 0.1, 8, cx, cy, haloR);
-      auraGrad.addColorStop(0, "rgba(255, 90, 150, 0.16)");
-      auraGrad.addColorStop(0.55, "rgba(180, 42, 128, 0.06)");
+      const haloR = Math.min(width, height) * 0.44 * pulse;
+      const auraGrad = ctx.createRadialGradient(cx, cy - haloR * 0.08, 8, cx, cy, haloR);
+      auraGrad.addColorStop(0, "rgba(255, 95, 158, 0.24)");
+      auraGrad.addColorStop(0.55, "rgba(180, 42, 128, 0.08)");
       auraGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = auraGrad;
       ctx.fillRect(0, 0, width, height);
@@ -669,14 +754,13 @@
   }
 
   // =========================================================================
-  // 5. Caixinha de Música Suave (Web Audio API sem arquivos externos)
+  // 5. Caixinha de Música Suave (Web Audio API)
   // =========================================================================
   let audioCtx = null;
   let musicTimer = null;
   let musicPlaying = false;
   let noteStep = 0;
 
-  // Melodia romântica suave em Ré maior / Si menor (frequências em Hz)
   const MUSIC_NOTES = [
     587.33, 739.99, 880.0, 1174.66, 987.77, 880.0, 739.99, 659.25,
     493.88, 659.25, 783.99, 987.77, 880.0, 739.99, 659.25, 587.33,
@@ -715,11 +799,11 @@
       musicTimer = null;
       musicPlaying = false;
       btn.classList.remove("active");
-      btn.textContent = "♪ Música";
+      btn.textContent = "\u266a M\u00fasica";
     } else {
       musicPlaying = true;
       btn.classList.add("active");
-      btn.textContent = "❚❚ Música";
+      btn.textContent = "\u275a\u275a M\u00fasica";
       playMusicNote(MUSIC_NOTES[noteStep % MUSIC_NOTES.length]);
       noteStep++;
       musicTimer = setInterval(() => {
@@ -770,9 +854,9 @@
   handleResize();
 
   const state = {
-    angleY: 0.35,
-    pitchX: 0.30,
-    spinSpeed: 0.22,
+    angleY: 0.0,
+    pitchX: 0.34,
+    spinSpeed: 0.18,
     spinDir: 1,
     paused: false,
     zoom: 1.0,
@@ -780,7 +864,6 @@
     lastMsgAutoTime: performance.now(),
   };
 
-  // Pontinhos indicadores de mensagens
   const dotButtons = MENSAJES.map((_, idx) => {
     const dot = document.createElement("span");
     dot.className = "msg-dot" + (idx === 0 ? " active" : "");
@@ -799,11 +882,11 @@
     if (msgFadeTimer) clearTimeout(msgFadeTimer);
     msgBox.style.opacity = "0";
     msgFadeTimer = setTimeout(() => {
-      msgBox.innerHTML = `${MENSAJES[state.msgIndex]} <span class="heart">♥</span>`;
+      msgBox.innerHTML = `${MENSAJES[state.msgIndex]} <span class="heart">\u2665</span>`;
       msgBox.style.opacity = "1";
     }, 170);
   }
-  msgBox.innerHTML = `${MENSAJES[0]} <span class="heart">♥</span>`;
+  msgBox.innerHTML = `${MENSAJES[0]} <span class="heart">\u2665</span>`;
 
   function togglePause() {
     state.paused = !state.paused;
@@ -820,7 +903,7 @@
   }
 
   function adjustZoom(factor) {
-    state.zoom = clamp(state.zoom * factor, 0.58, 1.75);
+    state.zoom = clamp(state.zoom * factor, 0.58, 1.85);
   }
 
   function openLetterModal() {
@@ -857,7 +940,6 @@
     if (e.target === letterModal) closeLetterModal();
   });
 
-  // Arraste, pinça para zoom no celular e clique duplo para chuva de corações
   const activePointers = new Map();
   let lastPinchDist = null;
   let dragging = false;
@@ -944,11 +1026,10 @@
     }
   });
 
-  const [LX, LY, LZ] = normalize(-0.32, 0.56, 0.76);
+  const [LX, LY, LZ] = normalize(-0.16, 0.54, 0.83);
   const bloomStartTime = performance.now() / 1000;
   let lastTime = performance.now();
 
-  // Pequena chuva de abertura após o desabrochar inicial
   setTimeout(() => triggerHeartBurst(26), 1400);
 
   function tick(now) {
@@ -970,7 +1051,6 @@
     const cols = renderer.cols;
     const rows = renderer.rows;
 
-    // 1) Fundo estrelado cintilante e corações flutuantes
     for (let i = 0; i < ATMOS.stars.length; i++) {
       const st = ATMOS.stars[i];
       const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(timeSec * st.speed + st.phase));
@@ -997,7 +1077,6 @@
       );
     }
 
-    // Partículas da explosão de carinho
     for (let i = burstParticles.length - 1; i >= 0; i--) {
       const p = burstParticles[i];
       p.life += dt;
@@ -1018,20 +1097,21 @@
       );
     }
 
-    // 2) Projeção 3D + Flutuação Suave + Iluminação do Buquê Giratório
+    // Projeção 3D ampla e em destaque entre as barras superior e inferior
     const cosY = Math.cos(state.angleY);
     const sinY = Math.sin(state.angleY);
     const cosX = Math.cos(state.pitchX);
     const sinX = Math.sin(state.pitchX);
-    const floatY = Math.sin(timeSec * 1.15) * 0.018;
+    const floatY = Math.sin(timeSec * 1.15) * 0.015;
 
-    const usablePix = Math.min(cols * renderer.cellW, rows * renderer.cellH * 0.88);
     const mobileLayout = width <= 640;
-    const worldScale = usablePix * (mobileLayout ? 0.45 : 0.37) * state.zoom;
+    const maxWScale = (width * (mobileLayout ? 0.90 : 0.82)) / 1.02;
+    const maxHScale = (height * (mobileLayout ? 0.70 : 0.76)) / 1.08;
+    const worldScale = Math.min(maxWScale, maxHScale) * state.zoom;
     const colScale = worldScale / renderer.cellW;
     const rowScale = worldScale / renderer.cellH;
     const centerCol = cols * 0.5;
-    const centerRow = rows * (mobileLayout ? 0.42 : 0.44);
+    const centerRow = rows * (mobileLayout ? 0.42 : 0.425);
     const camDist = 2.85;
 
     const n = BOUQUET.len;
@@ -1048,7 +1128,7 @@
       const group = growthGroups[i];
       if (group > 0) {
         const center = BOUQUET.flowerCenters[group];
-        const progress = clamp((timeSec - bloomStartTime - (group - 1) * 0.09) / 0.72, 0, 1);
+        const progress = clamp((timeSec - bloomStartTime - (group - 1) * 0.08) / 0.72, 0, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const scale = 0.06 + eased * 0.94;
         x0 = center[0] + (x0 - center[0]) * scale;
@@ -1072,11 +1152,12 @@
       const nz2 = nys[i] * sinX + nz1 * cosX;
 
       const lightDot = nx1 * LX + ny2 * LY + nz2 * LZ;
-      const ndotl = group > 0 ? Math.abs(lightDot) : Math.max(0, lightDot);
-      const shade = clamp(0.24 + ndotl * 0.72 + biases[i], 0.14, 1.0);
+      const ndotl = group > 0 ? Math.max(0.14, Math.abs(lightDot)) : Math.max(0.0, lightDot);
+      const rimFill = Math.max(0.0, nz2) * 0.22;
+      const shade = clamp(0.24 + ndotl * 0.46 + rimFill + biases[i], 0.16, 1.0);
 
-      const code = fcs[i] || RAMP_CODES[Math.min(rampMax, Math.max(1, (shade * rampMax) | 0))];
-      const lum = 0.46 + shade * 0.64;
+      const code = fcs[i] || RAMP_CODES[Math.min(rampMax, Math.max(1, Math.round(shade * rampMax)))];
+      const lum = 0.54 + shade * 0.56;
 
       renderer.plot(
         col, row, zr, code,
